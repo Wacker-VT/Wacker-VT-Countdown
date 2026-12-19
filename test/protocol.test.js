@@ -85,7 +85,7 @@ function client() {
   const got = new Promise(r => u.on('message', m => r(m.toString())));
   u.bind(61103, '127.0.0.1');
   const pkt = await Promise.race([got, sleep(1000).then(() => null)]);
-  assert.ok(pkt && pkt.length === 20 && pkt.startsWith('WVCT:-'), 'UDP ' + pkt);
+  assert.ok(pkt && pkt.length === 20 && pkt.startsWith('WVTCD:-') && pkt.endsWith('G00000'), 'UDP ' + pkt);
   console.log('ok UDP-Paket', JSON.stringify(pkt));
 
   // UPDATES Mode 1 und 2

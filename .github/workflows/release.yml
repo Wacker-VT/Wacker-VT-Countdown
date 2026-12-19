@@ -54,9 +54,11 @@ jobs:
         if: steps.v.outputs.release == 'true'
         shell: pwsh
         run: |
-          Get-ChildItem dist\*.exe | ForEach-Object {
+          New-Item -ItemType Directory -Force release | Out-Null
+          Get-ChildItem dist\*.exe | Select-Object -First 1 | Copy-Item -Destination release\WVT-Countdown-portable.exe
+          Get-ChildItem release\*.exe | ForEach-Object {
             $h = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()
-            "$h  $($_.Name)" | Out-File -Append -Encoding utf8 dist\SHA256SUMS.txt
+            "$h  $($_.Name)" | Out-File -Append -Encoding utf8 release\SHA256SUMS.txt
           }
 
       - name: Publish release
@@ -67,7 +69,15 @@ jobs:
           target_commitish: ${{ github.sha }}
           name: WVT Countdown ${{ steps.v.outputs.version }}
           files: |
-            dist/*.exe
-            dist/SHA256SUMS.txt
+            release/WVT-Countdown-portable.exe
+            release/SHA256SUMS.txt
+            docs/WVT-Countdown-Handbuch.pdf
           body: |
             Änderungen: siehe [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md). Prüfsummen: SHA256SUMS.txt.
+
+      - name: Update manual
+        if: steps.v.outputs.release == 'false' && hashFiles('docs/WVT-Countdown-Handbuch.pdf') != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "v${{ steps.v.outputs.version }}" docs/WVT-Countdown-Handbuch.pdf --clobber --repo "$GITHUB_REPOSITORY"

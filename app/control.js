@@ -400,7 +400,7 @@
     <div class="sect"><h3>${t('outTitle')}</h3>
       <div class="row"><label>${t('outMonitor')} <select data-path="output.displayId" data-str="1">${dopts}</select></label></div>
       <div class="row">${check('output.fullscreen', 'outFull')}</div>
-      <div class="row">${check('output.autoStart', 'outAuto')}</div>
+      <div class="row">${check('output.autoStart', 'outAutoStart')}</div>
       <div class="row"><button data-act="toggleOutput">${o.visible ? t('outHide') : t('outShow')}</button></div>
       <div class="hint">${t('outHint')}</div></div>`;
     const hostRows = WEB ? '' : `

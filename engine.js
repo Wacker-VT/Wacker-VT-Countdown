@@ -288,12 +288,12 @@ function createEngine(opts) {
   };
 }
 
-// UDP-Broadcast-Paket (20 Zeichen): "WVCT:" ± 6-stellige Sekunden, Timer-ID (hex), Farbe, Blinken, 5 unbenutzt
+// UDP-Broadcast-Paket (20 Zeichen): "WVTCD:" ± 6-stellige Sekunden, Timer-ID (hex), Farbe, Blinken, 4 unbenutzt
 function buildUdpPacket(snap, timerId = 0, color = 'G', blink = 0) {
   const secs = Math.min(999999, Math.abs(snap.secs));
   const sign = snap.secs < 0 ? '-' : '+';
   const id = (timerId & 15).toString(16).toUpperCase();
-  return Buffer.from('WVCT:' + sign + String(secs).padStart(6, '0') + id + color + blink + '00000', 'ascii');
+  return Buffer.from('WVTCD:' + sign + String(secs).padStart(6, '0') + id + color + blink + '0000', 'ascii');
 }
 
 module.exports = { createEngine, buildUdpPacket, parseProtocolTime, hms, PROTOCOL_VERSION };

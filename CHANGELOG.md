@@ -1,5 +1,16 @@
 # Änderungsprotokoll
 
+## 1.13.1
+
+Neu
+- Handbuch als PDF in jedem Release.
+
+Geändert
+- UDP-Broadcast beginnt mit `WVTCD:` (20 Zeichen: `WVTCD:±ssssssIFB0000`).
+
+Behoben
+- Einstellungen › Ausgabe & Fernsteuerung: Die Auswahl des Ausgabe-Monitors zeigte statt „Automatisch“ den Text der Vollbild-Option.
+
 ## 1.13.0
 
 Neu

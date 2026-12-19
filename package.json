@@ -1,6 +1,6 @@
 {
   "name": "wvt-countdown",
-  "version": "1.13.0",
+  "version": "1.13.1",
   "description": "WVT Countdown – Redezeit-Anzeige für Veranstaltungen",
   "main": "main.js",
   "author": "Stefan Wacker",

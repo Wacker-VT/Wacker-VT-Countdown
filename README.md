@@ -60,7 +60,7 @@ Statusformate:
 
 ### UDP (Port 61003)
 
-Broadcast alle 100 ms, 20 Zeichen: `WVCT:±ssssssIFB00000` (Vorzeichen und Restsekunden, Timer-ID, Farbe, Blinken). Zieladresse einstellbar, Standard `255.255.255.255`.
+Broadcast alle 100 ms, 20 Zeichen: `WVTCD:±ssssssIFB0000` (Vorzeichen und Restsekunden, Timer-ID, Farbe, Blinken). Zieladresse einstellbar, Standard `255.255.255.255`.
 
 ### OSC (Standard-Port 8000, UDP)
 
