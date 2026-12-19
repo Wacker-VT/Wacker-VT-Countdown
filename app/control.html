@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#254562">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<title>Wacker-VT Timer</title>
+<link rel="stylesheet" href="control.css">
+</head>
+<body>
+<header>
+  <img class="logo logo-light" src="../assets/logo.svg" alt="Wacker Veranstaltungstechnik">
+  <img class="logo logo-dark" src="../assets/logo-dark.svg" alt="">
+  <div class="ht"><h1 data-i18n="title"></h1><span data-i18n="subtitle"></span></div>
+  <div class="mini" id="mini" title=""><span id="miniBadge" class="badge"></span><span id="miniTime" class="miniTime">00:00</span></div>
+  <div class="hr">
+    <a id="dispLink" class="btnlink" href="/display" target="_blank" rel="noopener" hidden>↗</a>
+    <button id="btnStopSound" class="warn" hidden data-i18n="stopSound"></button>
+    <span id="netStat" class="netstat"></span>
+    <button id="btnSettings"><span aria-hidden="true">⚙</span><span class="lbl" data-i18n="settings"></span></button>
+  </div>
+</header>
+
+<main>
+  <section class="col" id="colL">
+    <div class="card" data-card="live">
+      <h2 data-i18n="live"></h2>
+      <div class="livegrid">
+        <div class="pvwrap" id="pvwrap"><iframe id="pv" src="output.html" tabindex="-1"></iframe></div>
+        <div class="readout">
+          <span id="stateBadge" class="badge"></span>
+          <span id="bigTime" class="big">00:00</span>
+          <div class="ends"><span id="endsLbl"></span> <b id="endsAt">–</b><br><span id="loaded" class="muted"></span></div>
+        </div>
+      </div>
+      <div class="btnrow" id="dispRow" data-perm="display">
+        <button data-disp="TIMER" data-i18n="dispTimer"></button>
+        <button data-disp="CLOCKD" data-i18n="dispClockD"></button>
+        <button data-disp="CLOCKA" data-i18n="dispClockA"></button>
+        <button data-disp="BLACK" data-i18n="dispBlack"></button>
+        <button data-disp="TEST" data-i18n="dispTest"></button>
+        <button id="btnOverlay" data-i18n="overlayBtn"></button>
+      </div>
+    </div>
+
+    <div class="card" data-card="control">
+      <h2 data-i18n="control"></h2>
+      <div class="seg" id="modeSeg" data-perm="mode">
+        <button data-mode="countdown" data-i18n="modeCountdown"></button>
+        <button data-mode="stopwatch" data-i18n="modeStopwatch"></button>
+      </div>
+      <div class="btnrow transport" data-perm="startStop">
+        <button id="btnStart" class="primary"></button>
+        <button id="btnPause" data-i18n="pause"></button>
+        <button id="btnStop" data-i18n="stop"></button>
+      </div>
+      <div data-perm="time">
+        <div class="lbl" data-i18n="adjust"></div>
+        <div class="btnrow" id="jogRow"></div>
+        <div class="lbl" data-i18n="presets"></div>
+        <div class="btnrow" id="presetRow"></div>
+        <div class="lbl" data-i18n="setTime"></div>
+        <div class="inline">
+          <input id="setTime" type="text" inputmode="numeric" autocomplete="off" data-i18n-ph="setTimePh">
+          <button id="btnSet" data-i18n="setTimeBtn"></button>
+        </div>
+        <div class="hint" data-i18n="setTimeHint"></div>
+        <div data-perm="timewarp">
+          <div class="lbl" data-i18n="target"></div>
+          <div class="inline">
+            <input id="targetTime" type="time" step="1">
+            <button id="btnTarget" data-i18n="targetBtn"></button>
+          </div>
+          <div class="hint" data-i18n="targetNote"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="col" id="colR">
+    <div class="card" data-perm="message" data-card="message">
+      <h2 data-i18n="msg"></h2>
+      <input id="msgText" type="text" maxlength="200" autocomplete="off" data-i18n-ph="msgPh">
+      <div class="btnrow">
+        <button id="btnMsg" data-i18n="msgShow"></button>
+        <button id="btnUrgent" data-i18n="msgUrgent"></button>
+        <button id="btnMsgClear" data-i18n="msgClear"></button>
+      </div>
+      <div id="msgActive" class="hint"></div>
+      <div class="lbl" data-i18n="quick"></div>
+      <div id="quickRow" class="btnrow"></div>
+    </div>
+
+    <div class="card" data-perm="timewarp" data-card="timewarp">
+      <h2 data-i18n="tw"></h2>
+      <div class="inline">
+        <input id="twRange" type="range" min="10" max="300" step="1" value="100">
+        <button id="twMinus" class="small">−1 %</button><input id="twNum" type="number" inputmode="numeric" min="1" max="1000" value="100"><span>%</span><button id="twPlus" class="small">+1 %</button>
+        <button id="twReset" data-i18n="twReset"></button>
+      </div>
+      <div class="hint" data-i18n="twHint"></div>
+    </div>
+  </section>
+</main>
+
+<aside id="drawer" class="drawer">
+  <div class="dh"><h2 data-i18n="settings"></h2><button id="btnCloseSettings" class="x">✕</button></div>
+  <div class="tabs" id="tabs">
+    <button data-tab="colors" data-i18n="tabColors"></button>
+    <button data-tab="display" data-i18n="tabDisplay"></button>
+    <button data-tab="sounds" data-i18n="tabSounds"></button>
+    <button data-tab="presets" data-i18n="tabPresets"></button>
+    <button data-tab="output" data-i18n="tabOutput"></button>
+    <button data-tab="web" class="desktop-only" data-i18n="tabWeb"></button>
+    <button data-tab="look" data-i18n="tabLook"></button>
+  </div>
+  <div id="pane"></div>
+</aside>
+<div id="arrBar" class="arrbar" hidden><span data-i18n="arrBarText"></span><button id="arrReset" data-i18n="arrResetBtn"></button><button id="arrDone" class="primary" data-i18n="arrDone"></button></div>
+<div id="toast"></div>
+<footer>Made by Stefan Wacker · <span id="verLink">v<span id="ver"></span></span></footer>
+
+<div id="modal" class="modal" hidden>
+  <div class="mbox">
+    <h2 id="mTitle"></h2>
+    <div id="mBody"></div>
+    <div class="btnrow" id="mBtns"></div>
+  </div>
+</div>
+<script src="common.js"></script>
+<script src="i18n.js"></script>
+<script src="qr.js"></script>
+<script src="egg.js"></script>
+<script src="control.js"></script>
+</body>
+</html>

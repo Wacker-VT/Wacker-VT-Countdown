@@ -1,0 +1,34 @@
+:root { --accent: #e78f0a; }
+html { overflow: hidden; height: 100%; width: 100%; }
+body { position: fixed; inset: 0; width: 100%; height: 100%; }
+html, body { margin: 0; overflow: hidden; background: #000; cursor: none; font-family: var(--font, 'Segoe UI', Selawik, system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif); user-select: none; }
+#stage { z-index: 4; position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+#time { font-weight: 700; line-height: 1; white-space: nowrap; display: none; }
+#time span { display: inline-block; text-align: center; }
+#time .d { width: .66em; } #time .c { width: .30em; } #time .m { width: .46em; }
+#clockD { font-weight: 700; line-height: 1; white-space: nowrap; display: none; }
+#clockD span { display: inline-block; text-align: center; }
+#clockD .d { width: .66em; } #clockD .c { width: .30em; }
+#analog { width: 800px; height: 800px; display: none; flex: none; }
+.msg { position: absolute; left: 80px; right: 80px; text-align: center; font-weight: 500; line-height: 1.15; display: none; box-sizing: border-box; }
+#urgent { position: absolute; inset: 0; display: none; color: #fff; z-index: 5; overflow: hidden; }
+#urgentBox { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+#urgentText { font-weight: 700; text-align: center; line-height: 1.12; max-width: 1760px; }
+#urgentTime { position: absolute; bottom: 36px; left: 0; right: 0; text-align: center; font-weight: 700; font-size: 150px; opacity: .92; }
+#test { position: absolute; inset: 0; display: none; background: #1a1a1a; z-index: 3; }
+#test .bars { position: absolute; left: 0; right: 0; top: 0; height: 68%; display: flex; }
+#test .bars i { flex: 1; }
+#test .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.35) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.35) 1px, transparent 1px); background-size: 10% 10%; }
+#test .circle { position: absolute; left: 50%; top: 50%; width: 80vh; height: 80vh; transform: translate(-50%,-50%); border: 3px solid #fff; border-radius: 50%; }
+#testRes { position: absolute; left: 0; right: 0; bottom: 12%; text-align: center; color: #fff; font-size: 5vh; font-weight: 700; text-shadow: 0 0 8px #000; }
+#ovClock { position: absolute; display: none; font-weight: 700; font-size: 110px; line-height: 1; white-space: nowrap; opacity: .95; font-variant-numeric: tabular-nums; z-index: 4; }
+#test .edge { position: absolute; inset: 0; border: 5px solid #ff2d2d; box-sizing: border-box; display: none; }
+#test .safe { position: absolute; border: 2px dashed rgba(255,255,255,.8); box-sizing: border-box; display: none; }
+#test .s5 { inset: 5%; } #test .s10 { inset: 10%; border-color: rgba(255,200,0,.9); }
+#testText { position: absolute; display: none; max-width: 90%; text-align: center; white-space: pre-wrap; font-weight: 700; line-height: 1.15; text-shadow: 0 0 8px #000, 0 0 3px #000; z-index: 2; }
+#logoLayer { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center center; pointer-events: none; z-index: 6; display: none; }
+#logo { position: absolute; display: block; box-sizing: border-box; border-radius: 14px; }
+#fsBtn { position: fixed; right: 14px; top: 14px; z-index: 10; display: none; border: 0; border-radius: 10px; width: 46px; height: 46px; font-size: 24px; background: rgba(255,255,255,.22); color: #fff; cursor: pointer; opacity: 0; transition: opacity .25s; }
+body.web:not(.preview) #fsBtn { display: block; }
+body.web.showui #fsBtn { opacity: 1; }
+body.web.showui, body.web.showui * { cursor: default; }

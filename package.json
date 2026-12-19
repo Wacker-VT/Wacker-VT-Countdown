@@ -1,0 +1,60 @@
+{
+  "name": "wvt-countdown",
+  "version": "1.13.0",
+  "description": "WVT Countdown – Redezeit-Anzeige für Veranstaltungen",
+  "main": "main.js",
+  "author": "Stefan Wacker",
+  "license": "MIT",
+  "homepage": "https://github.com/Wacker-VT/Wacker-VT-Countdown",
+  "repository": { "type": "git", "url": "https://github.com/Wacker-VT/Wacker-VT-Countdown.git" },
+  "bugs": { "url": "https://github.com/Wacker-VT/Wacker-VT-Countdown/issues", "email": "stefan@wacker-vt.de" },
+  "scripts": {
+    "start": "electron .",
+    "licenses": "node make-licenses.js",
+    "dist": "node make-licenses.js && electron-builder --win portable"
+  },
+  "build": {
+    "appId": "de.wacker-vt.countdown",
+    "productName": "WVT Countdown",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "core.js",
+      "configfile.js",
+      "zip.js",
+      "osc.js",
+      "engine.js",
+      "network.js",
+      "actions.js",
+      "webserver.js",
+      "peek.js",
+      "preload.js",
+      "CHANGELOG.md",
+      "LICENSE",
+      "legal/**",
+      "app/**",
+      "assets/**",
+      "build/icon.png"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "WVT-Countdown-${version}-portable.exe",
+      "splashImage": "build/splash.bmp"
+    }
+  },
+  "dependencies": {
+    "koffi": "^2.9.0"
+  },
+  "devDependencies": {
+    "electron": "^44.10.2",
+    "electron-builder": "^26.15.0"
+  }
+}

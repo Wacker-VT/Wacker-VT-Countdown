@@ -1,0 +1,49 @@
+/* WVT-Theme: Wacker Veranstaltungstechnik – einzige Quelle für Farben, Schrift, Radien.
+   Ausgelesen aus WVT Countdown 1.10.x. Siehe Projektdokument firmen-ci-designsprache.md */
+:root {
+  /* Marke */
+  --wvt-primary: #254562;      /* Navy: Überschriften, Rahmen, aktive Knöpfe */
+  --wvt-primary-dark: #1b3349; /* Hover aktiv, Toast, Fließtext hell */
+  --wvt-accent: #e78f0a;       /* Orange: Primärknopf, Fokus, Kopfleisten-Linie */
+  --wvt-accent-dark: #c77b09;  /* Hover Orange */
+  /* Flächen */
+  --wvt-bg: #eef2f6;
+  --wvt-surface: #ffffff;
+  --wvt-hover: #e6edf4;
+  --wvt-code: #eef2f6;
+  --wvt-text: #1b3349;
+  --wvt-muted: #6b7a89;
+  --wvt-border: #d7dee6;
+  --wvt-act: #254562;          /* aktiver Zustand (Tab, Segment, Warnknopf) */
+  --wvt-act-dark: #1b3349;
+  /* Status */
+  --wvt-ok: #2e9e5b;           /* läuft */
+  --wvt-warn: #e78f0a;         /* pausiert */
+  --wvt-stop: #000000;         /* gestoppt (Ausgabe-Grundfarbe) */
+  --wvt-over: #c62828;         /* abgelaufen / Fehler (Ausgabe: #c40000) */
+  --wvt-bad-bg: #fdeaea;
+  /* Form */
+  --wvt-radius: 8px;           /* Knöpfe, Eingaben */
+  --wvt-radius-lg: 12px;       /* Karten */
+  --wvt-radius-md: 10px;       /* Gruppen, Abschnitte */
+  --wvt-shadow: 0 1px 3px rgba(37,69,98,.06);
+  /* Schrift */
+  --wvt-logo-text: #254562;    /* Schriftfarbe im Logo (Datei logo.svg); dunkel: logo-dark.svg */
+  --wvt-font: 'Segoe UI', Selawik, system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+html[data-theme="dark"] {
+  --wvt-logo-text: #a9cdee;
+  --wvt-primary: #a9cdee;
+  --wvt-primary-dark: #dce8f3;
+  --wvt-bg: #0f171e;
+  --wvt-surface: #18232d;
+  --wvt-hover: #223343;
+  --wvt-code: #223343;
+  --wvt-text: #dce8f3;
+  --wvt-muted: #8fa3b5;
+  --wvt-border: #2f4254;
+  --wvt-act: #2f5a82;
+  --wvt-act-dark: #264b6c;
+  --wvt-bad-bg: #4a2222;
+  --wvt-shadow: none;
+}
