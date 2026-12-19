@@ -123,6 +123,12 @@
   const hhmmss = ms => { const d = new Date(ms); return `${Common.p2(d.getHours())}:${Common.p2(d.getMinutes())}:${Common.p2(d.getSeconds())}`; };
   const stepLabel = s => (s >= 60 && s % 60 === 0 ? `${s / 60} min` : `${s} s`);
 
+  let updState = null;
+  function updHtml() {
+    if (updState.busy) return esc(t('updChecking'));
+    if (updState.status === 'newer') return `<span>${esc(t('updNewer').replace('{v}', updState.latest))}</span> <button class="primary" data-act="openReleases">${t('updOpen')}</button>`;
+    return esc(updState.status === 'current' ? t('updCurrent') : t('updError'));
+  }
   function legalModal(title, text) { showModal(title, `<pre class="legal">${esc((text || '').replace(/```/g, '').trim() || '–')}</pre>`, [{ label: t('close'), cls: 'primary' }]); }
 
   // Kleines Spiel (Easter Egg, app/egg.js): Zeitjagd – Retro-Jump-'n'-Run
@@ -435,7 +441,8 @@
       <div class="row"><label>${t('lookTheme')} <select id="theme">${[['auto', 'themeAuto'], ['light', 'themeLight'], ['dark', 'themeDark']].map(([v, k]) => opt(v, th, t(k))).join('')}</select></label></div>
       <div class="hint">${t('lookHint')}</div></div>
     <div class="sect"><h3>${t('verTitle')}</h3>
-      <div class="row"><span>WVT Countdown v${esc(init.version || '')}</span> <button data-act="changelog">${t('verBtn')}</button></div></div>
+      <div class="row"><span>WVT Countdown v${esc(init.version || '')}</span> <button data-act="changelog">${t('verBtn')}</button>${WEB || !api.checkUpdate ? '' : ` <button data-act="checkUpdate" id="updBtn"${updState && updState.busy ? ' disabled' : ''}>${t('updCheck')}</button>`}</div>
+      ${WEB || !api.checkUpdate ? '' : `${updState ? `<div class="row" id="updResult">${updHtml()}</div>` : ''}<div class="hint">${t('updHint')}</div>`}</div>
     <div class="sect"><h3>${t('legalTitle')}</h3>
       <div class="row"><button data-act="legalNotes">${t('legalNotes')}</button> <button data-act="legalPrivacy">${t('legalPrivacy')}</button> <button data-act="legalThird">${t('legalThird')}</button></div>
       <div class="hint">${t('legalHint')}</div></div>
@@ -581,6 +588,14 @@
     legalNotes() { const L = init.legal || {}; legalModal(t('legalNotes'), (L.notes || '') + '\n\n' + (L.license || '')); },
     legalPrivacy() { legalModal(t('legalPrivacy'), (init.legal || {}).privacy); },
     legalThird() { legalModal(t('legalThird'), (init.legal || {}).thirdParty); },
+    async checkUpdate() {
+      if (updState && updState.busy) return;
+      updState = { busy: true }; renderPane();
+      let r = { status: 'error' };
+      try { r = await api.checkUpdate(); } catch (e) { /* bleibt Fehler */ }
+      updState = r || { status: 'error' };
+    },
+    openReleases() { if (api.openReleases) api.openReleases(); },
     changelog() { showModal(t('changelog'), `<pre>${esc(init.changelog || '')}</pre>`, [{ label: t('close'), cls: 'primary' }]); },
     cfgExport() {
       showModal(t('cfgSave'), `<p>${t('cfgSaveInfo')}</p><label><input type="checkbox" id="expPin"> ${t('cfgWithPin')}</label>`, [

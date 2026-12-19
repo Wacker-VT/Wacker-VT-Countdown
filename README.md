@@ -18,6 +18,7 @@ Die Programmdatei ist nicht signiert. Windows SmartScreen zeigt deshalb beim ers
 - Weboberfläche für Smartphone und Tablet (Anzeige und Steuerung)
 - Konfiguration exportieren und importieren (`.wvtcd`)
 - Oberfläche auf Deutsch und Englisch, heller und dunkler Modus
+- Manuelle Suche nach Updates (Einstellungen › Allgemein); eine Anfrage an GitHub erfolgt nur auf Klick
 
 ## Tastenkürzel
 

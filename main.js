@@ -1,5 +1,5 @@
 'use strict';
-const { app, BrowserWindow, ipcMain, screen, dialog, globalShortcut, Menu } = require('electron');
+const { app, BrowserWindow, ipcMain, screen, dialog, globalShortcut, Menu, shell } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
@@ -10,6 +10,7 @@ const { startNetwork, TCP_PORT, UDP_PORT } = require('./network');
 const { createWebServer } = require('./webserver');
 const { createOsc } = require('./osc');
 const { excludeFromPeek } = require('./peek');
+const updater = require('./update');
 
 let core, engine, web, net, osc, userDir, soundDir;
 let controlWin = null, outWin = null;
@@ -203,6 +204,9 @@ ipcMain.handle('cmd', async (_e, name, arg) => {
   }
 });
 
+// Update-Prüfung nur auf Klick im Steuerfenster
+ipcMain.handle('checkUpdate', () => updater.checkForUpdate(app.getVersion()));
+ipcMain.handle('openReleases', () => shell.openExternal(updater.RELEASES_PAGE));
 ipcMain.handle('saveSettings', (e, partial) => { core.saveSettings(partial, { source: e.sender }); return true; });
 
 ipcMain.handle('addSound', async () => {

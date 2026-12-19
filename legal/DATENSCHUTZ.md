@@ -1,6 +1,6 @@
 # WVT Countdown – Datenschutzhinweis
 
-WVT Countdown erhebt keine personenbezogenen Daten und übermittelt keine Daten an den Urheber oder an Dritte. Die Software enthält keine Nutzungsstatistik, keine Werbung und keine automatische Update-Prüfung und lädt keine Inhalte aus dem Internet.
+WVT Countdown erhebt keine personenbezogenen Daten und übermittelt keine Daten an den Urheber. Die Software enthält keine Nutzungsstatistik, keine Werbung und keine automatische Update-Prüfung. Eine Verbindung ins Internet entsteht ausschließlich bei der manuellen Update-Prüfung (siehe unten).
 
 ## Lokale Speicherung
 
@@ -19,6 +19,10 @@ Die Netzwerkfunktionen arbeiten ausschließlich im lokalen Netz und nur, soweit 
 - Weboberfläche (standardmäßig aus): Anzeige und Steuerung im Browser über unverschlüsseltes HTTP.
 - Aktionen: Versand der vom Nutzer eingerichteten Befehle an die eingerichteten Adressen.
 
+## Manuelle Update-Prüfung
+
+Nur bei Klick auf „Nach Updates suchen“ (Einstellungen › Allgemein) sendet die Software eine einzelne Anfrage an die Programmierschnittstelle von GitHub (api.github.com), um die Nummer der neuesten Version abzurufen. Dabei werden technisch bedingt die IP-Adresse des Rechners sowie die Programmkennung „WVT-Countdown“ an GitHub, Inc. übermittelt; es gelten die Datenschutzbestimmungen von GitHub. Die Software speichert das Ergebnis nicht und lädt nichts herunter. „Zur Download-Seite“ öffnet die Release-Seite im Standardbrowser.
+
 ## Nachrichtentexte
 
 Nachrichtentexte werden angezeigt und an verbundene Steuergeräte übermittelt, jedoch nicht dauerhaft gespeichert, sofern sie nicht als Vorlage angelegt werden.
@@ -33,7 +37,7 @@ Kontakt: Stefan Wacker, Wacker Veranstaltungstechnik, stefan@wacker-vt.de
 
 # WVT Countdown – Privacy notice
 
-WVT Countdown does not collect personal data and does not transmit any data to the author or third parties. It contains no analytics, no advertising and no automatic update check, and it loads no content from the internet.
+WVT Countdown does not collect personal data and does not transmit any data to the author. It contains no analytics, no advertising and no automatic update check. The only internet connection is the manual update check: only when "Check for updates" is clicked, the software sends a single request to the GitHub API (api.github.com) to retrieve the latest version number; this technically transmits the computer's IP address and the program identifier "WVT-Countdown" to GitHub, Inc., subject to GitHub's privacy policy. Nothing is stored or downloaded.
 
 Settings are stored locally in `%APPDATA%\WVT Countdown\settings.json` (including the web interface PIN and any logos and sounds added by the user). The web interface stores language, theme, layout and PIN in the browser of each device. All settings can be reset under Settings › General or removed by deleting that folder.
 

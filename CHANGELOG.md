@@ -1,5 +1,10 @@
 # Änderungsprotokoll
 
+## 1.14.0
+
+Neu
+- Nach Updates suchen (Einstellungen › Allgemein): prüft nur auf Klick, ob eine neuere Version veröffentlicht wurde, und öffnet bei Bedarf die Download-Seite. Es wird nichts automatisch heruntergeladen oder installiert.
+
 ## 1.13.1
 
 Neu
