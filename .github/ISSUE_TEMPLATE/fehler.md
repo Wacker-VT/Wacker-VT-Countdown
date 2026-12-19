@@ -18,4 +18,4 @@ labels: bug
 
 **Fernsteuerung beteiligt?** (Companion, OSC, Weboberfläche, nein)
 
-Hinweis: Freizeitprojekt, kein Anspruch auf Support. Sicherheitslücken bitte per E-Mail melden (siehe SECURITY.md).
+Sicherheitslücken bitte nicht hier, sondern per E-Mail melden (siehe SECURITY.md).

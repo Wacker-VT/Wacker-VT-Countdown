@@ -31,9 +31,9 @@ const ePj = path.join(nm, 'electron', 'package.json');
 const electron = fs.existsSync(ePj) ? readJson(ePj) : null;
 const eLic = electron && fs.existsSync(path.join(nm, 'electron', 'dist', 'LICENSE')) ? fs.readFileSync(path.join(nm, 'electron', 'dist', 'LICENSE'), 'utf8').trim() : '';
 
-let md = `# Drittanbieter-Lizenzen / Third-party licenses\n\nWVT Countdown enthält folgende Software anderer Urheber. Ihre Lizenzen gelten unverändert weiter.\nWVT Countdown includes the following third-party software under its own licenses.\n\n(Automatisch erzeugt beim Bau aus den installierten Paketen.)\n\n`;
-if (electron) md += `## Electron ${electron.version} (MIT)\nhttps://www.electronjs.org\n\n\`\`\`\n${eLic}\n\`\`\`\n\nElectron enthält Chromium, Node.js und weitere Bibliotheken. Deren vollständige Lizenztexte liegen dem Programm als Datei **LICENSES.chromium.html** bei (im Programmordner neben der exe bzw. im entpackten Programmordner der portablen Version).\n\n`;
+let md = `# Drittanbieter-Lizenzen / Third-party licenses\n\nWVT Countdown enthält folgende Software Dritter, die ihren eigenen Lizenzbedingungen unterliegt.\nWVT Countdown includes the following third-party software, which is subject to its own license terms.\n\n`;
+if (electron) md += `## Electron ${electron.version} (MIT)\nhttps://www.electronjs.org\n\n\`\`\`\n${eLic}\n\`\`\`\n\nElectron enthält Chromium, Node.js und weitere Bibliotheken. Deren Lizenztexte sind in der mitgelieferten Datei LICENSES.chromium.html enthalten.\n\n`;
 for (const p of pkgs) md += `## ${p.name} ${p.version} (${p.license || 'siehe Text'})\n${p.home}\n\n\`\`\`\n${p.text || '(kein Lizenztext im Paket gefunden)'}\n\`\`\`\n\n`;
-md += `## Nur beim Bau verwendet (nicht im Programm enthalten)\n- electron-builder (MIT) – erzeugt die exe.\n- Schrift Inter (SIL Open Font License 1.1, Rasmus Andersson) – nur für die Versionszeile im Startbild der portablen exe verwendet.\n\n## Eigene Bestandteile\nQR-Code-Erzeugung, Sounds (werden im Programm erzeugt), Logo und Icon stammen vom Urheber von WVT Countdown.\n`;
+md += `## Schriftart im Startbild\nInter, Rasmus Andersson, SIL Open Font License 1.1.\n`;
 fs.writeFileSync(out, md);
 console.log(`make-licenses: ${out} (${pkgs.length + (electron ? 1 : 0)} Pakete)`);

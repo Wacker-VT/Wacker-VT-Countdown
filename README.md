@@ -1,103 +1,100 @@
-# WVT Countdown – Redezeit-Anzeige
+# WVT Countdown
 
-**Download:** https://github.com/Wacker-VT/Wacker-VT-Countdown/releases (Windows 10/11, portable exe, keine Installation). Kostenlos und quelloffen (MIT-Lizenz), ohne Gewähr.
+Redezeit-Anzeige für Veranstaltungen. Die Steuerung läuft auf dem Bedienrechner, die Zeit erscheint ohne Logo auf einem zweiten Monitor oder Projektor. Fernsteuerbar per TCP, UDP, OSC und Browser, zum Beispiel mit Bitfocus Companion.
 
-> Windows zeigt beim ersten Start ggf. „Der Computer wurde durch Windows geschützt“ (die exe ist nicht signiert). Über „Weitere Informationen“ → „Trotzdem ausführen“ starten. Die SHA-256-Prüfsumme jeder exe steht beim Release in `SHA256SUMS.txt`.
+## Download
 
-Countdown-Tool für Veranstaltungen: Steuerfenster (mit Logo) auf dem Bedienrechner, **logofreies Ausgabefenster** auf dem zweiten Monitor (bei nur einem Monitor: Vollbild auf dem aktiven).
+Aktuelle Version unter [Releases](https://github.com/Wacker-VT/Wacker-VT-Countdown/releases): portable Programmdatei für Windows 10 und 11, keine Installation erforderlich. Die SHA-256-Prüfsummen stehen jeweils in `SHA256SUMS.txt`.
 
-## Exe bauen (Windows 10/11)
-1. Node.js (LTS) installieren: https://nodejs.org
-2. Diesen Ordner entpacken, `build.bat` doppelklicken.
-3. Ergebnis: `dist\WVT-Countdown-1.0.0-portable.exe` (eine Datei, keine Installation).
+Die Programmdatei ist nicht signiert. Windows SmartScreen zeigt deshalb beim ersten Start einen Hinweis; über „Weitere Informationen“ und „Trotzdem ausführen“ lässt sich das Programm starten. Für die Fernsteuerung muss der Netzwerkzugriff in der Windows-Firewall zugelassen werden.
 
-Zum Ausprobieren ohne Build: `start.bat`.
+## Funktionen
 
-**Automatisch per GitHub:** Wird ein Versions-Tag hochgeladen (z. B. `v1.13.0`), baut GitHub Actions die exe auf Windows und hängt sie samt SHA-256-Prüfsumme an ein Release (`.github/workflows/release.yml`).
+- Countdown und Stoppuhr, Zielzeit, Zeitraffer, Presets
+- Ausgabe im Vollbild auf dem zweiten Monitor, Farbwechsel nach Restzeit, Überzeit
+- Nachrichten an den Redner, dezent oder auffällig
+- Uhr digital und analog, Uhrzeit-Einblendung, Testbild
+- Aktionen bei Restzeit: Sound, TCP-Befehl oder UDP-Paket
+- Weboberfläche für Smartphone und Tablet (Anzeige und Steuerung)
+- Konfiguration exportieren und importieren (`.wvtcd`)
+- Oberfläche auf Deutsch und Englisch, heller und dunkler Modus
 
-## Lizenz, Haftung, Datenschutz
-- Kostenlos und quelloffen unter der **MIT-Lizenz** (`LICENSE`). Name „Wacker Veranstaltungstechnik“/„WVT“, Logo und Icon sind davon ausgenommen.
-- Ohne Gewähr, Haftung nur für Vorsatz und grobe Fahrlässigkeit: `legal/HINWEISE.md`.
-- Datenschutz: Das Programm sammelt keine Daten und sendet nichts ins Internet: `legal/DATENSCHUTZ.md`.
-- Fremde Bestandteile: `legal/DRITTANBIETER.md` (wird beim Bau mit `make-licenses.js` aus den installierten Paketen erzeugt).
-- Alles auch im Programm unter Einstellungen › Allgemein › Lizenz & Datenschutz.
+## Tastenkürzel
 
-## Fehler melden, Wünsche, Mitmachen
-- Fehler und Wünsche gern als [Issue](https://github.com/Wacker-VT/Wacker-VT-Countdown/issues) oder per E-Mail an stefan@wacker-vt.de. Es handelt sich um ein Freizeitprojekt: **kein Anspruch auf Support, Antwortzeiten oder Updates.**
-- Sicherheitslücken bitte nicht öffentlich melden, sondern per E-Mail (siehe `SECURITY.md`).
-- Änderungsvorschläge (Pull Requests) sind willkommen. Mit einem Pull Request stimmst du zu, dass dein Beitrag unter der MIT-Lizenz veröffentlicht wird.
-
-Beim ersten Start fragt die Windows-Firewall nach Netzwerkzugriff – für die Fernsteuerung "Zulassen" (privates Netz).
-
-## Bedienung
-- **Einstellungen** öffnen über den Button oben rechts (Panel von rechts, schließt mit ✕).
-- **Sounds stoppen:** Button "■ Sound stoppen" (erscheint, solange ein Sound läuft) oder **Esc**.
-- **Aktionen bei Restzeit** (Einstellungen → Aktionen & Sounds): Sound, TCP-Befehl oder UDP-Paket an ein beliebiges Gerät, ausgelöst bei einer Restzeit (0 = Ende, negativ = Überzeit). Steuerzeichen im Inhalt: `\r \n \t \xNN`; TCP hängt optional CRLF an.
-- **Uhrzeit einblenden:** Button unter der Vorschau; Position in Einstellungen → Anzeige.
-- **Leertaste**: Start/Pause. **Strg+Alt+O**: Ausgabefenster ein/aus (Notfall bei einem Monitor).
-- Einstellungen (Farben, Presets, Sounds, Monitor …) werden sofort gespeichert (`%APPDATA%\wvt-countdown\settings.json`).
-- Bei einem Monitor liegt das Steuerfenster im Vordergrund, sobald du es anklickst; das Ausgabefenster bleibt dahinter im Vollbild.
-
-## Netzwerk
-**TCP Port 61002**, ASCII, Zeilenende \r, \n oder \r\n. Antworten `OK` / `ERROR` (nicht lesbar) / `INVALID` (falscher Zustand).
-
-| Befehl | Wirkung |
+| Taste | Funktion |
 |---|---|
-| `GO` / `PAUSE` / `TOGGLEPAUSE` | Start bzw. Weiter / Pause / Umschalten |
-| `RESET` / `RESET <zeit>` | Stopp und letzte bzw. neue Dauer laden (`25` = Minuten, `hh:mm:ss`) |
-| `REMAINING` / `STATE` / `VERSION` | Sekunden / PLAYING·PAUSED·STOPPED / `VERSION WVT-COUNTDOWN <version> PROTOCOL 3` |
-| `JOG <min>` | Zeit ± Minuten (läuft oder pausiert) |
+| Leertaste | Start / Pause |
+| Esc | Sound stoppen; bei nur einem Monitor: Ausgabe ausblenden |
+| Strg+Alt+O | Ausgabefenster ein/aus |
+
+## Fernsteuerung
+
+### TCP (Port 61002)
+
+ASCII, Zeilenende `\r`, `\n` oder `\r\n`. Antworten: `OK`, `ERROR` (Befehl nicht lesbar), `INVALID` (im aktuellen Zustand nicht möglich).
+
+| Befehl | Funktion |
+|---|---|
+| `GO`, `PAUSE`, `TOGGLEPAUSE` | Start bzw. Weiter, Pause, Umschalten |
+| `RESET`, `RESET <zeit>` | Stopp und Dauer laden (`25` = Minuten oder `hh:mm:ss`) |
+| `JOG <min>` | Zeit um Minuten ändern |
 | `DISPLAY TIMER\|CLOCK\|BLACK\|TEST` | Anzeigemodus |
-| `MESSAGE "text"` / `MESSAGE CLEAR` | Nachricht (max. 90 Zeichen) |
-| `UPDATES ON\|OFF`, `UPDATEMODE 1\|2` | Statusmeldungen bei Änderung (Format 1 und 2, siehe unten) |
+| `DISPLAY ANALOG\|DIGITAL` | Uhr analog oder digital |
+| `MESSAGE "text"`, `MESSAGE CLEAR` | Nachricht (max. 90 Zeichen) |
+| `ALERT "text"` | auffällige Nachricht |
+| `STOPWATCH` | Stoppuhr |
+| `TIMEWARP <prozent>` | Zeitraffer |
+| `TARGET hh:mm[:ss]` | Zielzeit |
+| `OVERLAY ON\|OFF\|TOGGLE` | Uhrzeit-Einblendung |
+| `PRESET <n>` | Preset laden |
+| `REMAINING`, `STATE`, `VERSION` | Restzeit in Sekunden, Zustand, Version |
+| `UPDATES ON\|OFF`, `UPDATEMODE 1\|2\|3` | Statusmeldungen bei jeder Änderung |
 
-**UDP-Broadcast** Port 61003 alle 0,1 s, 20 Zeichen `WVCT:±ssssssIFB00000` (± und 6-stellige Restsekunden, I = Timer-ID hex, F/B = Farbe/Blinken, fest `G`/`0`, danach 5 × `0`). Zieladresse einstellbar (Standard 255.255.255.255).
+Statusformate:
 
-**Weitere Befehle:** `STOPWATCH`, `TIMEWARP <prozent>`, `TARGET hh:mm[:ss]`, `ALERT "text"` (auffällige Nachricht), `DISPLAY ANALOG|DIGITAL`, `OVERLAY ON|OFF|TOGGLE` (Uhr-Einblendung), `PRESET <n>` (Preset n laden wie ein Klick, beachtet den Preset-Autostart; ungültige Nummer → `INVALID`) und `UPDATEMODE 3`.
+1. `hh:mm:ss STATE DISPLAY`
+2. `TIME=±hh:mm:ss&STATE=…&DISPLAY=…&MESSAGE=TRUE|FALSE`
+3. Format 2, ergänzt um `&ALERT=…&CLOCK=DIGITAL|ANALOG&MODE=COUNTDOWN|STOPWATCH&OVER=…&SPEED=<prozent>&OVERLAY=…&DURATION=hh:mm:ss&TARGET=<zeit>&MSGTEXT=<text>&SHOWN=<text>`
 
-**Statusformat 3** (`UPDATEMODE 3`): Format 2 plus weitere Schlüssel, alles in einer Zeile: `TIME=±hh:mm:ss&STATE=…&DISPLAY=…&MESSAGE=TRUE|FALSE&ALERT=TRUE|FALSE&CLOCK=DIGITAL|ANALOG&MODE=COUNTDOWN|STOPWATCH&OVER=TRUE|FALSE&SPEED=<prozent>&OVERLAY=TRUE|FALSE&DURATION=hh:mm:ss&TARGET=<hh:mm[:ss]|leer>&MSGTEXT=<text>&SHOWN=<text>` (`MSGTEXT` = aktuell angezeigter Nachrichtentext, Prozent-Kodierung UTF-8 wie `encodeURIComponent`, leer ohne Nachricht, ungekürzt; `SHOWN` = Haupttext der Ausgabe, ebenso kodiert: Timer-Text im eingestellten Zeitformat, bei Uhr (digital oder analog) die Uhrzeit des Tool-Rechners im eingestellten Uhrformat, bei Schwarz und Testbild leer). Die Formate 1 und 2 bleiben unverändert. Gedacht für das Companion-Modul (Variablen und Feedbacks).
+`MSGTEXT` enthält den angezeigten Nachrichtentext, `SHOWN` den Haupttext der Ausgabe (Zeit bzw. Uhrzeit, bei Schwarzbild und Testbild leer). Beide Werte sind prozentkodiert (UTF-8).
 
-## Weboberfläche (ab 1.1.0)
+### UDP (Port 61003)
 
-In den Einstellungen unter "Weboberfläche" einschalten (Standard: aus, Port 61080).
-- `http://<IP-des-Rechners>:61080/display` – große Zeitanzeige als Spiegel (nur Ansicht, Vollbild-Button)
-- `http://<IP-des-Rechners>:61080/control` – Steuerung für Handy/Tablet
-- Pro Funktion einstellbar, was per Browser steuerbar ist; Einstellungen per Browser nur mit PIN.
-- Die Windows-Firewall muss den Port zulassen (beim ersten Start erscheint meist eine Abfrage). Nur in vertrauenswürdigen Netzen verwenden, im Zweifel PIN setzen.
+Broadcast alle 100 ms, 20 Zeichen: `WVCT:±ssssssIFB00000` (Vorzeichen und Restsekunden, Timer-ID, Farbe, Blinken). Zieladresse einstellbar, Standard `255.255.255.255`.
 
-## Ausgabefenster mit einem Monitor
+### OSC (Standard-Port 8000, UDP)
 
-Beim Einblenden mit nur einem Monitor erscheint eine Warnung. Zurück zur Steuerung: Esc (Fenster im Vordergrund), Strg+Alt+O oder Alt+Tab.
-Esc wirkt nur, wenn genau ein Monitor angeschlossen ist.
-
-## Versionierung
-
-Hauptzahl.Nebenzahl.Korrektur (siehe CHANGELOG.md). Bei jeder Änderung wird nachgefragt, ob es ein Major- oder Minor-Update ist; kleine Korrekturen erhöhen nur die dritte Ziffer.
-
-## Tests
-`node test/protocol.test.js` prüft TCP/UDP-Protokoll und Engine, `node test/actions.test.js` die TCP/UDP-Aktionen.
-
-
-## OSC-Steuerung (ab 1.8.0)
-
-In den Einstellungen unter "Ausgabe & Netzwerk" einschalten (Standard: aus, UDP-Port 8000). Befehle (optional mit Präfix `/wvt`, z. B. `/wvt/start`):
+Standardmäßig ausgeschaltet. Adressen wahlweise mit Präfix `/wvt`.
 
 | Adresse | Argument |
 |---|---|
 | `/start`, `/pause`, `/reset` | – |
-| `/set` | Sekunden oder "Min:Sek" |
-| `/jog` | Sekunden (auch negativ) |
-| `/preset` | Nummer des Presets (1 = erstes) |
+| `/set` | Sekunden oder `"mm:ss"` |
+| `/jog` | Sekunden, auch negativ |
+| `/preset` | Nummer (1 = erstes Preset) |
 | `/display` | `timer`, `clock`, `analog`, `black`, `test` |
-| `/message` | Text, optional zweites Argument 1 = dringend |
+| `/message` | Text, optional `1` für auffällig |
 | `/message/urgent`, `/clearmessage` | Text / – |
 | `/timewarp` | Prozent |
-| `/target` | Stunde Minute [Sekunde] oder "HH:MM:SS" |
+| `/target` | Stunde, Minute [, Sekunde] oder `"hh:mm:ss"` |
 | `/mode` | `countdown` oder `stopwatch` |
-| `/overlay` | – (Uhrzeit-Einblendung umschalten) |
+| `/overlay` | – |
 
-Die Windows-Firewall muss den UDP-Port zulassen.
+### Weboberfläche (Standard-Port 61080)
 
-## Konfiguration speichern und laden (ab 1.8.0)
+Standardmäßig ausgeschaltet.
 
-Einstellungen > Darstellung > "Konfiguration speichern/laden". Die Datei (`.wvtcd`) ist ein ZIP mit `config.json`, dem eigenen Logo und den eigenen Sounds. Das Ausgabe-Display wird nicht mitgespeichert, die Web-PIN nur auf Wunsch.
+- `http://<IP>:61080/display` – Zeitanzeige im Browser
+- `http://<IP>:61080/control` – Steuerung für Smartphone und Tablet
+
+Welche Funktionen im Browser bedienbar sind, ist einstellbar; Einstellungen lassen sich nur mit PIN ändern. Die Verbindung ist unverschlüsselt und nur für vertrauenswürdige lokale Netze vorgesehen.
+
+## Lizenz
+
+Der Quellcode steht unter der [MIT-Lizenz](LICENSE). Name, Logo und Programm-Icon von Wacker Veranstaltungstechnik sind davon ausgenommen. Haftung und Gewährleistung: [legal/HINWEISE.md](legal/HINWEISE.md). Datenschutz: [legal/DATENSCHUTZ.md](legal/DATENSCHUTZ.md). Verwendete Fremdsoftware: [legal/DRITTANBIETER.md](legal/DRITTANBIETER.md).
+
+## Kontakt
+
+Fehlermeldungen und Vorschläge als [Issue](https://github.com/Wacker-VT/Wacker-VT-Countdown/issues) oder per E-Mail an stefan@wacker-vt.de. Ein Anspruch auf Support oder Updates besteht nicht. Sicherheitslücken bitte nicht öffentlich melden, siehe [SECURITY.md](SECURITY.md).
+
+Wacker Veranstaltungstechnik, Dorsten

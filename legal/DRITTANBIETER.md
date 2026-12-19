@@ -1,9 +1,7 @@
 # Drittanbieter-Lizenzen / Third-party licenses
 
-WVT Countdown enthält folgende Software anderer Urheber. Ihre Lizenzen gelten unverändert weiter.
-WVT Countdown includes the following third-party software under its own licenses.
-
-(Diese Fassung wird beim Bau automatisch aus den installierten Paketen neu erzeugt, mit den genauen Versionen und Lizenztexten.)
+WVT Countdown enthält folgende Software Dritter, die ihren eigenen Lizenzbedingungen unterliegt.
+WVT Countdown includes the following third-party software, which is subject to its own license terms.
 
 ## Electron (MIT)
 https://www.electronjs.org
@@ -32,10 +30,10 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-Electron enthält Chromium, Node.js und weitere Bibliotheken. Deren vollständige Lizenztexte liegen dem Programm als Datei **LICENSES.chromium.html** bei (im Programmordner neben der exe bzw. im entpackten Programmordner der portablen Version).
+Electron enthält Chromium, Node.js und weitere Bibliotheken. Deren Lizenztexte sind in der mitgelieferten Datei LICENSES.chromium.html enthalten.
 
 ## koffi (MIT)
-https://koffi.dev – Niels Martignène. Wird nur unter Windows genutzt, damit das Ausgabefenster bei der Taskleisten-Vorschau sichtbar bleibt.
+https://koffi.dev
 
 ```
 Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -57,9 +55,5 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## Nur beim Bau verwendet (nicht im Programm enthalten)
-- electron-builder (MIT) – erzeugt die exe.
-- Schrift Inter (SIL Open Font License 1.1, Rasmus Andersson) – nur für die Versionszeile im Startbild der portablen exe verwendet.
-
-## Eigene Bestandteile
-QR-Code-Erzeugung, Sounds (werden im Programm erzeugt), Logo und Icon stammen vom Urheber von WVT Countdown.
+## Schriftart im Startbild
+Inter, Rasmus Andersson, SIL Open Font License 1.1.

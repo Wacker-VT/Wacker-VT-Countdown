@@ -4,14 +4,13 @@
 Sicherheitskorrekturen gibt es nur für die jeweils neueste Version (siehe Releases).
 
 ## Sicherheitslücke melden
-Bitte **nicht** als öffentliches Issue melden, sondern per E-Mail an **stefan@wacker-vt.de** mit dem Betreff „Sicherheit WVT Countdown“. Hilfreich sind: betroffene Version, Beschreibung, Schritte zum Nachstellen.
+Sicherheitslücken bitte nicht als öffentliches Issue, sondern per E-Mail an stefan@wacker-vt.de melden (Betreff „Sicherheit WVT Countdown“), mit Angabe der Version und einer Beschreibung.
 
-Du bekommst nach Möglichkeit innerhalb von 14 Tagen eine Rückmeldung. Bestätigte Lücken werden in einer neuen Version behoben und im Änderungsprotokoll genannt.
+Bestätigte Sicherheitslücken werden in einer neuen Version behoben.
 
-## Hinweise für den Einsatz
-- Die Fernsteuerung (TCP 61002, UDP 61003, OSC, Weboberfläche) ist für **vertrauenswürdige lokale Netze** gedacht und nicht verschlüsselt. Nicht ins Internet freigeben.
-- Weboberfläche nur bei Bedarf einschalten und eine PIN setzen.
+## Betrieb
+Die Fernsteuerung (TCP, UDP, OSC, Weboberfläche) ist unverschlüsselt und für vertrauenswürdige lokale Netze vorgesehen. Die Ports sollten nicht aus dem Internet erreichbar sein.
 
 ---
 
-**Reporting a vulnerability:** please do not open a public issue; email **stefan@wacker-vt.de** (subject "Security WVT Countdown"). Only the latest release receives security fixes. Remote control is meant for trusted local networks only and is not encrypted.
+Please report vulnerabilities by email to stefan@wacker-vt.de (subject "Security WVT Countdown") rather than as a public issue. Only the latest release receives security fixes. Remote control is unencrypted and intended for trusted local networks only.

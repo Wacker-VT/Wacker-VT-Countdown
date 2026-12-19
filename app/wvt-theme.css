@@ -1,5 +1,4 @@
-/* WVT-Theme: Wacker Veranstaltungstechnik – einzige Quelle für Farben, Schrift, Radien.
-   Ausgelesen aus WVT Countdown 1.10.x. Siehe Projektdokument firmen-ci-designsprache.md */
+/* Gestaltungsvariablen: Farben, Schrift, Radien */
 :root {
   /* Marke */
   --wvt-primary: #254562;      /* Navy: Überschriften, Rahmen, aktive Knöpfe */
