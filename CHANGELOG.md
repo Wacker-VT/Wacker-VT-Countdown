@@ -1,5 +1,14 @@
 # Änderungsprotokoll
 
+## 1.14.1
+
+Neu
+- Einstellungen › Allgemein › Lizenz & Datenschutz: Lizenztexte von Chromium und den übrigen Electron-Komponenten.
+- Datei THIRD-PARTY-LICENSES.txt mit den Lizenzen aller enthaltenen Fremdkomponenten.
+
+Geändert
+- Lizenz- und Haftungshinweise vervollständigt.
+
 ## 1.14.0
 
 Neu

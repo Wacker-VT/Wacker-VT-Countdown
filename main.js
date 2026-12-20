@@ -143,7 +143,7 @@ const readChangelog = () => { try { return fs.readFileSync(path.join(__dirname, 
 // Lizenz, Haftung, Datenschutz, Drittanbieter (Einstellungen > Allgemein)
 const readLegal = () => {
   const rd = f => { try { return fs.readFileSync(path.join(__dirname, f), 'utf8'); } catch (e) { return ''; } };
-  return { notes: rd('legal/HINWEISE.md'), license: rd('LICENSE'), privacy: rd('legal/DATENSCHUTZ.md'), thirdParty: rd('legal/DRITTANBIETER.md') };
+  return { notes: rd('legal/HINWEISE.md'), license: rd('LICENSE'), privacy: rd('legal/DATENSCHUTZ.md'), thirdParty: rd('THIRD-PARTY-LICENSES.txt') };
 };
 
 // ---------- IPC ----------
@@ -207,6 +207,20 @@ ipcMain.handle('cmd', async (_e, name, arg) => {
 // Update-Prüfung nur auf Klick im Steuerfenster
 ipcMain.handle('checkUpdate', () => updater.checkForUpdate(app.getVersion()));
 ipcMain.handle('openReleases', () => shell.openExternal(updater.RELEASES_PAGE));
+// Lizenztexte von Chromium/Electron (LICENSES.chromium.html wird mit dem Programm ausgeliefert)
+let chromiumWin = null;
+ipcMain.handle('openChromiumLicenses', () => {
+  const file = [path.join(process.resourcesPath || '', '..', 'LICENSES.chromium.html'), path.join(__dirname, 'node_modules', 'electron', 'dist', 'LICENSES.chromium.html')].find(f => { try { return fs.existsSync(f); } catch (e) { return false; } });
+  if (!file) return false;
+  if (chromiumWin && !chromiumWin.isDestroyed()) { chromiumWin.focus(); return true; }
+  chromiumWin = new BrowserWindow({ width: 900, height: 750, title: 'Chromium – Lizenzen', autoHideMenuBar: true, icon: path.join(__dirname, 'build', 'icon.png'),
+    webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false, javascript: false } });
+  chromiumWin.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:/i.test(url)) shell.openExternal(url); return { action: 'deny' }; });
+  chromiumWin.webContents.on('will-navigate', (e, url) => { e.preventDefault(); if (/^https?:/i.test(url)) shell.openExternal(url); });
+  chromiumWin.on('closed', () => { chromiumWin = null; });
+  chromiumWin.loadFile(file);
+  return true;
+});
 ipcMain.handle('saveSettings', (e, partial) => { core.saveSettings(partial, { source: e.sender }); return true; });
 
 ipcMain.handle('addSound', async () => {

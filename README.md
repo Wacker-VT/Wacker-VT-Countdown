@@ -92,7 +92,7 @@ Welche Funktionen im Browser bedienbar sind, ist einstellbar; Einstellungen lass
 
 ## Lizenz
 
-Der Quellcode steht unter der [MIT-Lizenz](LICENSE). Name, Logo und Programm-Icon von Wacker Veranstaltungstechnik sind davon ausgenommen. Haftung und Gewährleistung: [legal/HINWEISE.md](legal/HINWEISE.md). Datenschutz: [legal/DATENSCHUTZ.md](legal/DATENSCHUTZ.md). Verwendete Fremdsoftware: [legal/DRITTANBIETER.md](legal/DRITTANBIETER.md).
+Der Quellcode steht unter der [MIT-Lizenz](LICENSE). Name, Logo und Programm-Icon von Wacker Veranstaltungstechnik sind davon ausgenommen. Haftung und Gewährleistung: [legal/HINWEISE.md](legal/HINWEISE.md). Datenschutz: [legal/DATENSCHUTZ.md](legal/DATENSCHUTZ.md). Verwendete Fremdsoftware: [THIRD-PARTY-LICENSES.txt](THIRD-PARTY-LICENSES.txt).
 
 ## Kontakt
 

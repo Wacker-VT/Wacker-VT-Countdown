@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 Stefan Wacker, Wacker Veranstaltungstechnik
+Copyright (c) 2026 Stefan Wacker
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -24,4 +24,4 @@ SOFTWARE.
 Not covered by this license: the name "Wacker Veranstaltungstechnik", the
 abbreviation "WVT" and the WACKER logo and program icon (files assets/logo*.*,
 assets/icon.*, build/icon.*, build/splash.bmp). See legal/HINWEISE.md.
-Third-party components keep their own licenses, see legal/DRITTANBIETER.md.
+Third-party components keep their own licenses, see THIRD-PARTY-LICENSES.txt.

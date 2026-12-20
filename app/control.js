@@ -444,7 +444,7 @@
       <div class="row"><span>WVT Countdown v${esc(init.version || '')}</span> <button data-act="changelog">${t('verBtn')}</button>${WEB || !api.checkUpdate ? '' : ` <button data-act="checkUpdate" id="updBtn"${updState && updState.busy ? ' disabled' : ''}>${t('updCheck')}</button>`}</div>
       ${WEB || !api.checkUpdate ? '' : `${updState ? `<div class="row" id="updResult">${updHtml()}</div>` : ''}<div class="hint">${t('updHint')}</div>`}</div>
     <div class="sect"><h3>${t('legalTitle')}</h3>
-      <div class="row"><button data-act="legalNotes">${t('legalNotes')}</button> <button data-act="legalPrivacy">${t('legalPrivacy')}</button> <button data-act="legalThird">${t('legalThird')}</button></div>
+      <div class="row"><button data-act="legalNotes">${t('legalNotes')}</button> <button data-act="legalPrivacy">${t('legalPrivacy')}</button> <button data-act="legalThird">${t('legalThird')}</button>${WEB || !api.openChromiumLicenses ? '' : ` <button data-act="legalChromium">${t('legalChromium')}</button>`}</div>
       <div class="hint">${t('legalHint')}</div></div>
     <div class="sect"><h3>${t('arrTitle')}</h3>
       <div class="row"><button data-act="arrange">${t('arrBtn')}</button> <button data-act="arrReset">${t('arrResetBtn')}</button></div>
@@ -587,6 +587,7 @@
     arrReset() { setLayout(clone(DEF_LAYOUT)); },
     legalNotes() { const L = init.legal || {}; legalModal(t('legalNotes'), (L.notes || '') + '\n\n' + (L.license || '')); },
     legalPrivacy() { legalModal(t('legalPrivacy'), (init.legal || {}).privacy); },
+    async legalChromium() { const ok = api.openChromiumLicenses && await api.openChromiumLicenses(); if (!ok) legalModal(t('legalChromium'), t('legalChromiumMissing')); },
     legalThird() { legalModal(t('legalThird'), (init.legal || {}).thirdParty); },
     async checkUpdate() {
       if (updState && updState.busy) return;

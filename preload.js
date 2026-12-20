@@ -9,6 +9,7 @@ contextBridge.exposeInMainWorld('api', {
   removeSound: id => ipcRenderer.invoke('removeSound', id),
   checkUpdate: () => ipcRenderer.invoke('checkUpdate'),
   openReleases: () => ipcRenderer.invoke('openReleases'),
+  openChromiumLicenses: () => ipcRenderer.invoke('openChromiumLicenses'),
   onState: cb => ipcRenderer.on('state', (_e, v) => cb(v)),
   onSettings: cb => ipcRenderer.on('settings', (_e, v) => cb(v)),
   onToast: cb => ipcRenderer.on('toast', (_e, v) => cb(v)),
